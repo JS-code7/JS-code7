@@ -208,7 +208,7 @@ The snapshot is generated from GitHub's public repository metadata. It is delibe
 
 - **GitHub:** [JS-code7](https://github.com/JS-code7)
 - **LinkedIn:** [Jeet Soni](https://www.linkedin.com/in/jeet-soni-01bb09337/)
-- **Email:** [sonijeet669@outlook.com](mailto:sonijeet669@outlook.com)
+- **Email:** [sonijeet669@outlook.com](mailto:sonijeet660@gmail.com)
 - **Portfolio repository:** [`Portfolio`](https://github.com/JS-code7/Portfolio)
 
 ---
