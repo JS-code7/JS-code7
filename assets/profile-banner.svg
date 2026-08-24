@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" role="img" aria-labelledby="title desc">
+<title id="title">Jeet Soni — AI and intelligent systems</title>
+<desc id="desc">Dark technical profile banner showing AI, retrieval, security and product engineering themes.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" x2="1">
+    <stop offset="0" stop-color="#0D1117"/>
+    <stop offset="1" stop-color="#161B22"/>
+  </linearGradient>
+  <linearGradient id="glow" x1="0" x2="1">
+    <stop offset="0" stop-color="#58A6FF"/>
+    <stop offset="1" stop-color="#A371F7"/>
+  </linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+    <path d="M48 0H0V48" fill="none" stroke="#30363D" stroke-width="1" opacity=".35"/>
+  </pattern>
+</defs>
+<rect width="1600" height="420" rx="28" fill="url(#bg)"/>
+<rect x="24" y="24" width="1552" height="372" rx="22" fill="url(#grid)" opacity=".7"/>
+<circle cx="1375" cy="78" r="220" fill="#58A6FF" opacity=".08"/>
+<circle cx="1460" cy="350" r="180" fill="#A371F7" opacity=".08"/>
+<path d="M1070 92 C1190 18, 1300 150, 1430 92 S1570 168, 1600 126" fill="none" stroke="url(#glow)" stroke-width="3" opacity=".8"/>
+<text x="86" y="145" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" fill="#F0F6FC">Jeet Soni</text>
+<text x="88" y="204" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="600" fill="#58A6FF">AI / ML Builder • Software Engineer</text>
+<text x="88" y="258" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" fill="#8B949E">Intelligent systems • RAG • Search • Security • Product Engineering</text>
+<g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600">
+  <rect x="88" y="306" width="160" height="48" rx="24" fill="#161B22" stroke="#30363D"/>
+  <text x="168" y="337" text-anchor="middle" fill="#F0F6FC">AI / GenAI</text>
+  <rect x="264" y="306" width="160" height="48" rx="24" fill="#161B22" stroke="#30363D"/>
+  <text x="344" y="337" text-anchor="middle" fill="#F0F6FC">RAG / Search</text>
+  <rect x="440" y="306" width="154" height="48" rx="24" fill="#161B22" stroke="#30363D"/>
+  <text x="517" y="337" text-anchor="middle" fill="#F0F6FC">Security</text>
+  <rect x="610" y="306" width="204" height="48" rx="24" fill="#161B22" stroke="#30363D"/>
+  <text x="712" y="337" text-anchor="middle" fill="#F0F6FC">Product Engineering</text>
+</g>
+</svg>
