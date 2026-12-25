@@ -44,7 +44,7 @@ I'm a **B.Tech Computer Science Engineering (CSE) student** at **New L.J. Instit
 I build and explore practical technology across AI-powered software, application security, connected devices and robotics. My interests span the full engineering process: understanding a problem, designing a system, implementing it, testing it and improving it with evidence.
 
 - **Startup:** Co-Founder at **BinBuddy Technology**, an intelligent waste-management product combining software, IoT and robotics.
-- **Startup ecosystem:** Investment & Finance Intern at **i-Hub Gujarat**.
+- **Tech Ecosystem:** Engineer Intern at **i-Hub Gujarat**.
 - **Data & fintech:** Data Analyst Intern at **Bluestock Fintech**.
 - **Developer community:** Google Student Ambassador 2026 · AWS Student Builder Group Leader.
 
