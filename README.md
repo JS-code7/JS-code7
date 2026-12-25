@@ -52,6 +52,8 @@ I build and explore practical technology across AI-powered software, application
 
 | Project | Overview | Link |
 |---|---|---|
+## Featured Work
+| **CivicSense Access** | Developing an inclusive, AI-assisted citizen-support platform integrating six intelligent engines for accessibility, multilingual communication, guided government-service journeys, document intelligence and everyday assistance, powered by Python, FastAPI, C++20 and Qt/QML. | [GitHub Repository](https://github.com/JS-code7/CivicSenseAccess) |
 | **BinBuddy Technology** | Co-founding an intelligent waste-management product focused on monitoring, AI-assisted identification, IoT and robotic automation. | Product initiative |
 | **Grounded Voice RAG** | Voice-first retrieval-augmented generation architecture exploring hybrid search, reranking and evidence-grounded responses. | [Repository](https://github.com/JS-code7/hacker_goa_rag) |
 | **ScamGuard UPI** | UPI ID screening workflow with an administrative whitelist and Firebase-backed application. | [Repository](https://github.com/JS-code7/UPI_SCAM_DETECTION_1) |
