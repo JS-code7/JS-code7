@@ -1,0 +1,243 @@
+
+name: Update Recent GitHub Activity
+
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-recent-activity
+  cancel-in-progress: true
+
+jobs:
+  update-activity:
+    name: Refresh public activity feed
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v5
+
+      - name: Fetch and render recent public events
+        uses: actions/github-script@v8
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require("node:fs");
+            const username = "JS-code7";
+            const readmePath = "README.md";
+            const startMarker = "<!-- RECENT_ACTIVITY_START -->";
+            const endMarker = "<!-- RECENT_ACTIVITY_END -->";
+
+            // Retrieve public events, newest first.
+            const { data: events } =
+              await github.rest.activity.listPublicEventsForUser({
+                username,
+                per_page: 100
+              });
+
+            const formatDate = (isoDate) => {
+              return new Intl.DateTimeFormat("en-IN", {
+                timeZone: "Asia/Kolkata",
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+              }).format(new Date(isoDate));
+            };
+
+            const describeEvent = (event) => {
+              const repoName = event.repo?.name;
+              if (!repoName) return null;
+
+              const repoUrl = `https://github.com/${repoName}`;
+              const repoLink = `[${repoName}](${repoUrl})`;
+              const payload = event.payload || {};
+              const date = formatDate(event.created_at);
+
+              switch (event.type) {
+                case "PushEvent": {
+                  const count = Number(
+                    payload.size || payload.commits?.length || 1
+                  );
+
+                  const commitUrl = payload.head
+                    ? `${repoUrl}/commit/${payload.head}`
+                    : repoUrl;
+
+                  return `⬆️ Pushed ${count} commit(s) to [${repoName}](${commitUrl}) · ${date} IST`;
+                }
+
+                case "PullRequestEvent": {
+                  const pr = payload.pull_request;
+                  if (!pr) return null;
+
+                  const action =
+                    payload.action === "closed" && pr.merged_at
+                      ? "Merged"
+                      : payload.action === "opened"
+                      ? "Opened"
+                      : payload.action === "closed"
+                      ? "Closed"
+                      : payload.action === "reopened"
+                      ? "Reopened"
+                      : "Updated";
+
+                  const prUrl =
+                    pr.html_url ||
+                    `${repoUrl}/pull/${pr.number}`;
+
+                  return `🔀 ${action} [PR #${pr.number}](${prUrl}) in ${repoLink} · ${date} IST`;
+                }
+
+                case "IssuesEvent": {
+                  const issue = payload.issue;
+                  if (!issue) return null;
+
+                  const action =
+                    payload.action === "opened"
+                      ? "Opened"
+                      : payload.action === "closed"
+                      ? "Closed"
+                      : payload.action === "reopened"
+                      ? "Reopened"
+                      : "Updated";
+
+                  return `🐛 ${action} [Issue #${issue.number}](${issue.html_url || `${repoUrl}/issues/${issue.number}`}) in ${repoLink} · ${date} IST`;
+                }
+
+                case "IssueCommentEvent": {
+                  const issue = payload.issue;
+                  if (!issue) return null;
+
+                  return `💬 Commented on [Issue #${issue.number}](${issue.html_url || `${repoUrl}/issues/${issue.number}`}) in ${repoLink} · ${date} IST`;
+                }
+
+                case "PullRequestReviewEvent": {
+                  const pr = payload.pull_request;
+                  if (!pr) return null;
+
+                  return `👀 Reviewed [PR #${pr.number}](${pr.html_url || `${repoUrl}/pull/${pr.number}`}) in ${repoLink} · ${date} IST`;
+                }
+
+                case "PullRequestReviewCommentEvent":
+                  return `💬 Added a code review comment in ${repoLink} · ${date} IST`;
+
+                case "ReleaseEvent": {
+                  const release = payload.release;
+                  const tag = release?.tag_name || "a release";
+                  const releaseUrl = release?.html_url || repoUrl;
+
+                  return `🚀 Published [${tag}](${releaseUrl}) in ${repoLink} · ${date} IST`;
+                }
+
+                case "CreateEvent": {
+                  const refType = payload.ref_type || "resource";
+
+                  return refType === "repository"
+                    ? `✨ Created repository ${repoLink} · ${date} IST`
+                    : `✨ Created ${refType} in ${repoLink} · ${date} IST`;
+                }
+
+                case "ForkEvent": {
+                  const fork = payload.forkee;
+
+                  const forkText =
+                    fork?.full_name && fork?.html_url
+                      ? `[${fork.full_name}](${fork.html_url})`
+                      : "a new fork";
+
+                  return `🔱 Forked ${repoLink} as ${forkText} · ${date} IST`;
+                }
+
+                case "WatchEvent":
+                  return `⭐ Starred ${repoLink} · ${date} IST`;
+
+                case "PublicEvent":
+                  return `🌐 Made ${repoLink} public · ${date} IST`;
+
+                default:
+                  return null;
+              }
+            };
+
+            const lines = events
+              .filter((event) => event.public)
+              .map(describeEvent)
+              .filter(Boolean)
+              .slice(0, 8);
+
+            const timestamp = new Intl.DateTimeFormat("en-IN", {
+              timeZone: "Asia/Kolkata",
+              dateStyle: "medium",
+              timeStyle: "short"
+            }).format(new Date());
+
+            const activityBody = lines.length
+              ? lines.map((line, index) =>
+                  `${index + 1}. ${line}`
+                ).join("\n")
+              : "_No recent public events were returned by GitHub._";
+
+            let readme = fs.readFileSync(readmePath, "utf8");
+
+            const start = readme.indexOf(startMarker);
+            const end = readme.indexOf(endMarker);
+
+            if (start === -1 || end === -1 || end <= start) {
+              throw new Error(
+                "Recent activity markers are missing or out of order in README.md."
+              );
+            }
+
+            const contentStart = start + startMarker.length;
+            const currentSection = readme.slice(contentStart, end).trim();
+
+            const currentBody = currentSection
+              .replace(/^\*\*Last updated:\*\*[^\n]*(?:\n\s*\n)?/, "")
+              .trim();
+
+            // Avoid unnecessary commits if activity has not changed.
+            if (currentBody === activityBody.trim()) {
+              core.info(
+                "No visible activity changes; README is already up to date."
+              );
+            } else {
+              const renderedFeed = [
+                `**Last updated:** ${timestamp} IST`,
+                "",
+                activityBody
+              ].join("\n");
+
+              readme =
+                readme.slice(0, contentStart) +
+                "\n" + renderedFeed + "\n" +
+                readme.slice(end);
+
+              fs.writeFileSync(readmePath, readme, "utf8");
+
+              core.info(
+                `Rendered ${lines.length} public activity item(s).`
+              );
+            }
+
+      - name: Commit updated activity feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+
+          if git diff --cached --quiet; then
+            echo "Activity feed is already up to date."
+            exit 0
+          fi
+
+          git commit -m "chore: refresh recent GitHub activity"
+          git push
