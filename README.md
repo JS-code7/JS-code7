@@ -139,16 +139,16 @@ New L.J. Institute of Engineering & Technology · Gujarat Technological Universi
 ### Recent Public Activity
 
 <!-- RECENT_ACTIVITY_START -->
-**Last updated:** 2 Jan 2027, 2:00 am IST
+**Last updated:** 2 Jan 2027, 1:58 pm IST
 
-1. ⬆️ Pushed 1 commit(s) to [JS-code7/Dinezzy](https://github.com/JS-code7/Dinezzy/commit/4c6bce6505c4d65550f57edd77ac6dac26c6c29c) · 31 Dec 2026, 11:42 am IST
-2. ⬆️ Pushed 1 commit(s) to [JS-code7/Dinezzy](https://github.com/JS-code7/Dinezzy/commit/0cda9c13d930e3ea979cfa9489ed723f292ca5c3) · 31 Dec 2026, 11:52 am IST
-3. ⬆️ Pushed 1 commit(s) to [JS-code7/CivicSenseAccess](https://github.com/JS-code7/CivicSenseAccess/commit/f788e9c0f992c8abe18ea48a73a8a4c1a9bc9884) · 01 Jan 2027, 11:52 am IST
-4. 🔀 Updated [PR #4](https://github.com/JS-code7/CivicSenseAccess/pull/4) in [JS-code7/CivicSenseAccess](https://github.com/JS-code7/CivicSenseAccess) · 01 Jan 2027, 11:52 am IST
-5. 🔀 Opened [PR #4](https://github.com/JS-code7/CivicSenseAccess/pull/4) in [JS-code7/CivicSenseAccess](https://github.com/JS-code7/CivicSenseAccess) · 01 Jan 2027, 11:50 am IST
-6. ✨ Created branch in [JS-code7/CivicSenseAccess](https://github.com/JS-code7/CivicSenseAccess) · 01 Jan 2027, 11:24 am IST
-7. 🔀 Updated [PR #3](https://github.com/JS-code7/CivicSenseAccess/pull/3) in [JS-code7/CivicSenseAccess](https://github.com/JS-code7/CivicSenseAccess) · 01 Jan 2027, 11:27 am IST
-8. 🔀 Updated [PR #3](https://github.com/JS-code7/CivicSenseAccess/pull/3) in [JS-code7/CivicSenseAccess](https://github.com/JS-code7/CivicSenseAccess) · 01 Jan 2027, 11:26 am IST
+1. 🚀 Published [demo-video-v1](https://github.com/JS-code7/PetGuard./releases/tag/demo-video-v1) in [JS-code7/PetGuard.](https://github.com/JS-code7/PetGuard.) · 02 Jan 2027, 01:47 pm IST
+2. ✨ Created branch in [JS-code7/CivicSenseAccess](https://github.com/JS-code7/CivicSenseAccess) · 01 Jan 2027, 11:49 am IST
+3. ⬆️ Pushed 1 commit(s) to [JS-code7/PetGuard.](https://github.com/JS-code7/PetGuard./commit/382d594b1498ae2cdc51929b7fdc5cf47c2e3409) · 02 Jan 2027, 10:23 am IST
+4. ⬆️ Pushed 1 commit(s) to [JS-code7/Dinezzy](https://github.com/JS-code7/Dinezzy/commit/4c6bce6505c4d65550f57edd77ac6dac26c6c29c) · 31 Dec 2026, 11:42 am IST
+5. ⬆️ Pushed 1 commit(s) to [JS-code7/Dinezzy](https://github.com/JS-code7/Dinezzy/commit/0cda9c13d930e3ea979cfa9489ed723f292ca5c3) · 31 Dec 2026, 11:52 am IST
+6. ⬆️ Pushed 1 commit(s) to [JS-code7/CivicSenseAccess](https://github.com/JS-code7/CivicSenseAccess/commit/f788e9c0f992c8abe18ea48a73a8a4c1a9bc9884) · 01 Jan 2027, 11:52 am IST
+7. 🔀 Updated [PR #4](https://github.com/JS-code7/CivicSenseAccess/pull/4) in [JS-code7/CivicSenseAccess](https://github.com/JS-code7/CivicSenseAccess) · 01 Jan 2027, 11:52 am IST
+8. 🔀 Opened [PR #4](https://github.com/JS-code7/CivicSenseAccess/pull/4) in [JS-code7/CivicSenseAccess](https://github.com/JS-code7/CivicSenseAccess) · 01 Jan 2027, 11:50 am IST
 <!-- RECENT_ACTIVITY_END -->
 
 <p align="center">
